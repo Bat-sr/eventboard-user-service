@@ -1,0 +1,12 @@
+# All pipeline logic lives in the shared template (ci-templates repo).
+# The include uses $CI_PROJECT_NAMESPACE, so it follows the GitLab group automatically.
+include:
+  - project: '$CI_PROJECT_NAMESPACE/ci-templates'
+    ref: main
+    file: /templates/dotnet-service.yml
+
+variables:
+  SERVICE_NAME: user-service
+  DOTNET_PROJECT: src/EventBoard.UserService/EventBoard.UserService.csproj
+  DOTNET_TEST_PROJECT: tests/EventBoard.UserService.Tests/EventBoard.UserService.Tests.csproj
+  HAS_DATABASE: "true"
